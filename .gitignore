@@ -1,0 +1,6 @@
+x64/
+*.tvtp
+*.pdb
+*.ilk
+tests/bin/
+tests/obj/

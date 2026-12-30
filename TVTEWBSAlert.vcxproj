@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{71C548E4-B0D3-4E73-AA55-F3C8D55761F1}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectName>TVTEWBSAlert</ProjectName>
+    <RootNamespace>TVTEWBSAlert</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <TargetName>TVTEWBSAlert</TargetName>
+    <TargetExt>.tvtp</TargetExt>
+    <OutDir>$(ProjectDir)x64\Release\</OutDir>
+    <IntDir>$(ProjectDir)x64\obj\Release\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\TVtest\sdk;$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;UNICODE;_UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <TargetMachine>MachineX64</TargetMachine>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+    <AdditionalDependencies>gdiplus.lib;ole32.lib;shell32.lib;winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\CaptionDecoder.cpp" />
+    <ClCompile Include="src\EwbsAreaNames.cpp" />
+    <ClCompile Include="src\EwbsAreaPolicy.cpp" />
+    <ClCompile Include="src\EwbsBandText.cpp" />
+    <ClCompile Include="src\EwbsChime.cpp" />
+    <ClCompile Include="src\EwbsDecoder.cpp" />
+    <ClCompile Include="src\EwbsDemux.cpp" />
+    <ClCompile Include="src\EwbsEngine.cpp" />
+    <ClCompile Include="src\EwbsIdentity.cpp" />
+    <ClCompile Include="src\EwbsOverlay.cpp" />
+    <ClCompile Include="src\EwbsSettings.cpp" />
+    <ClCompile Include="src\EwbsTextLayout.cpp" />
+    <ClCompile Include="src\EwbsZOrder.cpp" />
+    <ClCompile Include="src\Plugin.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\CaptionDecoder.h" />
+    <ClInclude Include="src\EwbsAreaNames.h" />
+    <ClInclude Include="src\EwbsAreaPolicy.h" />
+    <ClInclude Include="src\EwbsBandText.h" />
+    <ClInclude Include="src\EwbsChime.h" />
+    <ClInclude Include="src\EwbsDecoder.h" />
+    <ClInclude Include="src\EwbsDemux.h" />
+    <ClInclude Include="src\EwbsEngine.h" />
+    <ClInclude Include="src\EwbsIdentity.h" />
+    <ClInclude Include="src\EwbsOverlay.h" />
+    <ClInclude Include="src\EwbsSettings.h" />
+    <ClInclude Include="src\EwbsTextLayout.h" />
+    <ClInclude Include="src\EwbsZOrder.h" />
+    <ClInclude Include="src\resource.h" />
+    <ClInclude Include="src\Version.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="src\TVTEWBSAlert.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
